@@ -5972,6 +5972,8 @@
             "connectFailed": "SSH 接続に失敗しました",
             "title": "SSH 接続が必要です",
             "removedTitle": "SSH ホストが削除されました",
+            "removedPrimaryWorkspace": "このホストのメインワークスペースだけを削除することはできません。このターミナルタブは閉じられます。",
+            "removedUnknownWorkspace": "削除された SSH ホスト上のワークスペースを特定できないため、削除は無効になっています。このターミナルタブは閉じられます。",
             "removedBody": "このワークスペースの SSH ホストが削除されたため、もう接続できません。この状態をクリアするにはワークスペースを削除してください — リモートファイルはそのまま残ります。",
             "removeWorkspaceButton": "ワークスペースを削除"
           },

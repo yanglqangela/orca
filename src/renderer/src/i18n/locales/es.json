@@ -6078,6 +6078,8 @@
             "connectFailed": "Error de conexión SSH",
             "title": "Se requiere conexión SSH",
             "removedTitle": "Host SSH eliminado",
+            "removedPrimaryWorkspace": "No puedes quitar por separado el espacio de trabajo principal de este host. Puedes cerrar esta pestaña de terminal.",
+            "removedUnknownWorkspace": "Orca no puede identificar este espacio de trabajo en el host SSH eliminado. Por eso, la opción de quitarlo está desactivada. Puedes cerrar esta pestaña de terminal.",
             "removedBody": "El host SSH de este espacio de trabajo fue eliminado, por lo que ya no puede conectarse. Elimina el espacio de trabajo para limpiarlo — los archivos remotos permanecen intactos.",
             "removeWorkspaceButton": "Eliminar espacio de trabajo"
           },

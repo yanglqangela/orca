@@ -5988,6 +5988,8 @@
             "connectFailed": "SSH 连接失败",
             "title": "需要 SSH 连接",
             "removedTitle": "SSH 主机已移除",
+            "removedPrimaryWorkspace": "无法单独移除这台主机的主工作区。你可以关闭此终端标签页。",
+            "removedUnknownWorkspace": "SSH 主机已移除，Orca 无法确认对应的工作区，因此已禁用移除操作。你可以关闭此终端标签页。",
             "removedBody": "此工作区的 SSH 主机已被移除，无法再连接，请移除工作区以清理 — 远程文件不会受影响",
             "removeWorkspaceButton": "移除工作区"
           },

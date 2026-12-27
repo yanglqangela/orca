@@ -7136,6 +7136,8 @@
             "connectFailed": "SSH-Verbindung fehlgeschlagen",
             "title": "SSH-Verbindung erforderlich",
             "removedTitle": "SSH-Host entfernt",
+            "removedPrimaryWorkspace": "Der primäre Arbeitsbereich dieses Hosts lässt sich nicht einzeln entfernen. Du kannst diesen Terminal-Tab schließen.",
+            "removedUnknownWorkspace": "Orca kann diesen Arbeitsbereich auf dem entfernten SSH-Host nicht eindeutig zuordnen. Das Entfernen ist daher deaktiviert. Du kannst diesen Terminal-Tab schließen.",
             "removedBody": "Der SSH-Host dieses Arbeitsbereichs wurde entfernt. Daher kann keine Verbindung mehr hergestellt werden. Entferne den Arbeitsbereich aus Orca — die Dateien auf dem Host bleiben unverändert.",
             "removeWorkspaceButton": "Arbeitsbereich entfernen"
           },

@@ -7173,6 +7173,8 @@
             "connectFailed": "SSH connection failed",
             "title": "SSH connection required",
             "removedTitle": "SSH host removed",
+            "removedPrimaryWorkspace": "This host's primary workspace can't be removed separately. You can close this terminal tab.",
+            "removedUnknownWorkspace": "Orca can't identify this workspace on the removed SSH host, so removal is disabled. You can close this terminal tab.",
             "removedBody": "The SSH host for this workspace was removed, so it can no longer connect. Remove the workspace to clear it — remote files are left untouched.",
             "removeWorkspaceButton": "Remove workspace"
           },

@@ -6764,6 +6764,8 @@
             "connectFailed": "Échec de la connexion SSH",
             "title": "Connexion SSH requise",
             "removedTitle": "Hôte SSH supprimé",
+            "removedPrimaryWorkspace": "Vous ne pouvez pas retirer séparément l’espace de travail principal de cet hôte. Vous pouvez fermer cet onglet du terminal.",
+            "removedUnknownWorkspace": "Orca ne peut pas identifier cet espace de travail sur l’hôte SSH supprimé. Le retrait est donc désactivé. Vous pouvez fermer cet onglet du terminal.",
             "removedBody": "L'hôte SSH de cet espace de travail a été supprimé ; il ne peut plus se connecter. Supprimez l'espace de travail pour l'effacer — les fichiers distants restent intacts.",
             "removeWorkspaceButton": "Supprimer l'espace de travail"
           },

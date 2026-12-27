@@ -17,7 +17,6 @@ import {
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { runWorktreeDelete } from '@/components/sidebar/workspace-actions/deletion/delete-worktree-flow'
-import { getPrimaryWorkspaceRemovalHint } from '@/components/sidebar/workspace-actions/deletion/delete-worktree-dialog-copy'
 import {
   connectRuntimeEnvironmentSshTarget,
   resyncRuntimeEnvironmentSshTargets
@@ -83,6 +82,25 @@ function messageForStatus(
         { value0: targetLabel }
       )
   }
+}
+
+function messageForRemovedHost(primary: boolean | undefined, t: Translate): string {
+  if (primary === undefined) {
+    return t(
+      'auto.components.terminal.pane.TerminalSshReconnectOverlay.removedUnknownWorkspace',
+      "Orca can't identify this workspace on the removed SSH host, so removal is disabled. You can close this terminal tab."
+    )
+  }
+  if (primary) {
+    return t(
+      'auto.components.terminal.pane.TerminalSshReconnectOverlay.removedPrimaryWorkspace',
+      "This host's primary workspace can't be removed separately. You can close this terminal tab."
+    )
+  }
+  return t(
+    'auto.components.terminal.pane.TerminalSshReconnectOverlay.removedBody',
+    'The SSH host for this workspace was removed, so it can no longer connect. Remove the workspace to clear it — remote files are left untouched.'
+  )
 }
 
 export function TerminalSshReconnectOverlay({
@@ -195,14 +213,9 @@ export function TerminalSshReconnectOverlay({
             </div>
           </div>
           <div className="mt-0.5 text-xs leading-5 text-muted-foreground">
-            {removedHostPrimary
-              ? getPrimaryWorkspaceRemovalHint(t)
-              : targetRemoved
-                ? t(
-                    'auto.components.terminal.pane.TerminalSshReconnectOverlay.removedBody',
-                    'The SSH host for this workspace was removed, so it can no longer connect. Remove the workspace to clear it — remote files are left untouched.'
-                  )
-                : messageForStatus(status, targetLabel, t)}
+            {targetRemoved
+              ? messageForRemovedHost(removedHostPrimary, t)
+              : messageForStatus(status, targetLabel, t)}
           </div>
           {/* Keep the full host-key remedy visible; removed targets already have their own explanation. */}
           {!targetRemoved && error ? (

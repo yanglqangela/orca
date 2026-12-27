@@ -7152,6 +7152,8 @@
             "connectFailed": "SSH 連線失敗",
             "title": "需要 SSH 連線",
             "removedTitle": "SSH 主機已移除",
+            "removedPrimaryWorkspace": "無法單獨移除這台主機的主工作區。你可以關閉此終端分頁。",
+            "removedUnknownWorkspace": "SSH 主機已移除，Orca 無法確認對應的工作區，因此已停用移除操作。你可以關閉此終端分頁。",
             "removedBody": "此工作區的 SSH 主機已被移除，無法再連線。請移除工作區以清理 — 遠端檔案不會受影響。",
             "removeWorkspaceButton": "移除工作區"
           },

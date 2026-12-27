@@ -7068,6 +7068,8 @@
             "connectFailed": "SSH bağlantısı başarısız oldu",
             "title": "SSH bağlantısı gerekli",
             "removedTitle": "SSH sunucusu kaldırıldı",
+            "removedPrimaryWorkspace": "Bu sunucunun birincil çalışma alanını tek başına kaldıramazsınız. Bu terminal sekmesini kapatabilirsiniz.",
+            "removedUnknownWorkspace": "Orca, kaldırılan SSH sunucusunda bu çalışma alanını belirleyemediği için kaldırma işlemi devre dışı. Bu terminal sekmesini kapatabilirsiniz.",
             "removedBody": "Bu çalışma alanının SSH sunucusu kaldırıldığı için artık bağlantı kurulamıyor. Temizlemek için çalışma alanını kaldırın; uzak dosyalar etkilenmez.",
             "removeWorkspaceButton": "Çalışma alanını kaldır"
           },
