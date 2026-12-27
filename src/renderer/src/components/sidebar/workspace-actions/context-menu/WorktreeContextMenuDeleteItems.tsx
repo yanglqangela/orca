@@ -1,14 +1,16 @@
+import { useId } from 'react'
 import { Trash2 } from 'lucide-react'
 import { DropdownMenuItem, DropdownMenuShortcut } from '@/components/ui/dropdown-menu'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { useTranslate } from '@/i18n/use-translate'
 import { isGitRepoKind } from '../../../../../../shared/repository/repo-kind'
+import { getPrimaryWorkspaceRemovalHint } from '../deletion/delete-worktree-dialog-copy'
 import type { WorktreeContextMenuModel } from './use-worktree-context-menu-model'
 import { shouldShowWorktreeContextMenuDeleteShortcut } from './use-worktree-context-menu-delete-shortcut'
 
 export function WorktreeContextMenuDeleteItems({ model }: { model: WorktreeContextMenuModel }) {
   const t = useTranslate()
+  const primaryHintId = useId()
   const deleteShortcut = useOptionalShortcutLabel('workspace.delete')
   const {
     batchDeleteWorktrees,
@@ -26,31 +28,25 @@ export function WorktreeContextMenuDeleteItems({ model }: { model: WorktreeConte
   if (primary && repo) {
     const git = isGitRepoKind(repo)
     return (
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <DropdownMenuItem
-            variant="destructive"
-            disabled
-            className="data-[disabled]:pointer-events-auto"
-          >
-            <Trash2 className="size-3.5" />
-            {git
-              ? t('auto.components.sidebar.WorktreeContextMenu.deleteWorktree', 'Delete Worktree')
-              : t('auto.components.sidebar.WorktreeContextMenu.250de158fd', 'Remove Workspace')}
-          </DropdownMenuItem>
-        </TooltipTrigger>
-        <TooltipContent side="right" sideOffset={8} className="max-w-[200px]">
+      <>
+        <DropdownMenuItem
+          variant="destructive"
+          aria-disabled="true"
+          aria-describedby={primaryHintId}
+          onSelect={(event) => event.preventDefault()}
+        >
+          <Trash2 className="size-3.5" />
           {git
-            ? t(
-                'auto.components.sidebar.WorktreeContextMenu.primaryDeleteDisabled',
-                "Primary worktree — can't be deleted. Remove the project instead."
-              )
-            : t(
-                'auto.components.sidebar.DeleteWorktreeDialog.removeFolderProjectInstead',
-                'Remove the folder project instead of deleting this workspace.'
-              )}
-        </TooltipContent>
-      </Tooltip>
+            ? t('auto.components.sidebar.WorktreeContextMenu.deleteWorktree', 'Delete Worktree')
+            : t('auto.components.sidebar.WorktreeContextMenu.250de158fd', 'Remove Workspace')}
+        </DropdownMenuItem>
+        <div
+          id={primaryHintId}
+          className="max-w-64 px-2 pb-1 text-xs leading-4 text-muted-foreground"
+        >
+          {getPrimaryWorkspaceRemovalHint(t)}
+        </div>
+      </>
     )
   }
   const label = contextDeletePending

@@ -9767,7 +9767,7 @@
           "setParentWorkspace": "設定父工作樹...",
           "newChildWorktree": "新增子工作樹…",
           "workspaceSection": "工作區",
-          "primaryDeleteDisabled": "主工作樹不能刪除。請改為移除專案。",
+          "primaryDeleteDisabled": "無法單獨移除主工作區。如要移除整個專案，請使用專案標題選單。",
           "deleteWorktree": "刪除工作樹",
           "sleepWithDescendantsDescription": "關閉此工作區及其所有下層工作區中使用中的面板以釋放記憶體和 CPU。",
           "sleepThisWorkspace": "此工作區",

@@ -9781,7 +9781,7 @@
           "setParentWorkspace": "Set Parent Worktree...",
           "newChildWorktree": "New Child Worktree...",
           "workspaceSection": "Workspace",
-          "primaryDeleteDisabled": "Primary worktree — can't be deleted. Remove the project instead.",
+          "primaryDeleteDisabled": "You can't remove the primary workspace separately. To remove the whole project, use the project header menu.",
           "deleteWorktree": "Delete Worktree",
           "sleepWithDescendantsDescription": "Close active panels in this workspace and every nested descendant to free up memory and CPU.",
           "sleepThisWorkspace": "This Workspace",

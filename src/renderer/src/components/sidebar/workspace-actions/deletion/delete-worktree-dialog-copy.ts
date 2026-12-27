@@ -7,6 +7,13 @@ import type { Worktree } from '../../../../../../shared/worktree/types'
 
 type WorktreeRepoRef = Pick<Worktree, 'repoId' | 'taskFolderRoot'>
 
+export function getPrimaryWorkspaceRemovalHint(t: Translate): string {
+  return t(
+    'auto.components.sidebar.WorktreeContextMenu.primaryDeleteDisabled',
+    "You can't remove the primary workspace separately. To remove the whole project, use the project header menu."
+  )
+}
+
 export function isFolderWorkspaceDelete(
   repoMap: ReadonlyMap<string, Repo>,
   worktree: WorktreeRepoRef | null | undefined

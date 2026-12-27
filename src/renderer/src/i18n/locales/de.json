@@ -9747,7 +9747,7 @@
           "changeParentWorkspace": "Übergeordneten Worktree ändern…",
           "setParentWorkspace": "Übergeordneten Worktree festlegen…",
           "workspaceSection": "Arbeitsbereich",
-          "primaryDeleteDisabled": "Primärer Worktree — kann nicht gelöscht werden. Stattdessen das Projekt entfernen.",
+          "primaryDeleteDisabled": "Der primäre Arbeitsbereich lässt sich nicht einzeln entfernen. Um das gesamte Projekt zu entfernen, nutze das Menü in der Projektkopfzeile.",
           "deleteWorktree": "Worktree löschen",
           "sleepWithDescendantsDescription": "Aktive Panels in diesem Arbeitsbereich und allen untergeordneten Arbeitsbereichen schließen, um Arbeitsspeicher und CPU-Ressourcen freizugeben.",
           "sleepThisWorkspace": "Dieser Arbeitsbereich",

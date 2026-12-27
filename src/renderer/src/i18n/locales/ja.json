@@ -8574,7 +8574,7 @@
           "setParentWorkspace": "親ワークツリーを設定…",
           "newChildWorktree": "新規子ワークツリー…",
           "workspaceSection": "ワークスペース",
-          "primaryDeleteDisabled": "プライマリワークツリーは削除できません。代わりにプロジェクトを削除してください。",
+          "primaryDeleteDisabled": "メインのワークスペースだけを削除することはできません。プロジェクト全体を削除するには、プロジェクトのヘッダーメニューを使用してください。",
           "deleteWorktree": "ワークツリーを削除",
           "sleepWithDescendantsDescription": "このワークスペースと配下のすべてのワークスペースのアクティブなパネルを閉じて、メモリと CPU を解放します。",
           "sleepThisWorkspace": "このワークスペース",

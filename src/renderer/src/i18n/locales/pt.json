@@ -15343,7 +15343,7 @@
           "changeParentWorkspace": "Alterar Worktree Pai...",
           "setParentWorkspace": "Definir Worktree Pai...",
           "workspaceSection": "Espaço de Trabalho",
-          "primaryDeleteDisabled": "Worktree primária — não pode ser excluída. Remova o projeto em vez disso.",
+          "primaryDeleteDisabled": "Não é possível remover o espaço de trabalho principal separadamente. Para remover o projeto inteiro, use o menu no cabeçalho do projeto.",
           "deleteWorktree": "Excluir Worktree",
           "sleepWithDescendantsDescription": "Fecha os painéis ativos neste espaço de trabalho e em todos os descendentes aninhados para liberar memória e CPU.",
           "sleepThisWorkspace": "Este Espaço de Trabalho",
