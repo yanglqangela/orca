@@ -9472,7 +9472,7 @@
           "setParentWorkspace": "Définir le worktree parent...",
           "newChildWorktree": "Nouveau worktree enfant…",
           "workspaceSection": "Espace de travail",
-          "primaryDeleteDisabled": "Vous ne pouvez pas retirer l’espace de travail principal séparément. Pour retirer tout le projet, utilisez le menu de son en-tête.",
+          "primaryDeleteDisabled": "Vous ne pouvez pas retirer l’espace de travail principal séparément. Pour retirer le projet, choisissez Grouper par → Projet dans la barre latérale, puis ouvrez le menu de l’en-tête du projet.",
           "deleteWorktree": "Supprimer le worktree",
           "sleepWithDescendantsDescription": "Fermez les panneaux actifs de cet espace de travail et de chaque descendant imbriqué pour libérer de la mémoire et du CPU.",
           "sleepThisWorkspace": "Cet espace de travail",

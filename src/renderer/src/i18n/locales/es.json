@@ -8792,7 +8792,7 @@
           "changeParentWorkspace": "Cambiar worktree padre...",
           "setParentWorkspace": "Establecer worktree padre...",
           "workspaceSection": "Espacio de trabajo",
-          "primaryDeleteDisabled": "No puedes quitar el espacio de trabajo principal por separado. Para quitar todo el proyecto, usa el menú del encabezado del proyecto.",
+          "primaryDeleteDisabled": "No puedes quitar el espacio de trabajo principal por separado. Para quitar el proyecto, selecciona Agrupar por → Proyecto en la barra lateral y abre el menú del encabezado del proyecto.",
           "deleteWorktree": "Eliminar worktree",
           "sleepWithDescendantsDescription": "Cierre los paneles activos en este espacio de trabajo y en todos los descendientes anidados para liberar memoria y CPU.",
           "sleepThisWorkspace": "Este espacio de trabajo",

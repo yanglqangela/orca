@@ -9665,7 +9665,7 @@
           "changeParentWorkspace": "Üst Worktree'yi Değiştir...",
           "setParentWorkspace": "Üst Worktree Belirle...",
           "workspaceSection": "Çalışma Alanı",
-          "primaryDeleteDisabled": "Birincil çalışma alanını tek başına kaldıramazsınız. Projenin tamamını kaldırmak için proje başlığındaki menüyü kullanın.",
+          "primaryDeleteDisabled": "Birincil çalışma alanını tek başına kaldıramazsınız. Projeyi kaldırmak için kenar çubuğunda Gruplama ölçütü → Proje seçeneğini seçin ve proje başlığındaki menüyü açın.",
           "deleteWorktree": "Worktree'yi Sil",
           "sleepWithDescendantsDescription": "Bellek ve CPU'yu boşaltmak için bu çalışma alanındaki ve tüm iç içe alt öğelerindeki etkin panelleri kapatın.",
           "sleepThisWorkspace": "Bu Çalışma Alanı",

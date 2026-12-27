@@ -8586,7 +8586,7 @@
           "changeParentWorkspace": "更改父工作树...",
           "setParentWorkspace": "设置父工作树...",
           "workspaceSection": "工作区",
-          "primaryDeleteDisabled": "无法单独移除主工作区。如需移除整个项目，请使用项目标题菜单。",
+          "primaryDeleteDisabled": "无法单独移除主工作区。如需移除整个项目，请先在侧栏选择“分组依据 → 项目”，再打开项目标题菜单。",
           "deleteWorktree": "删除工作树",
           "sleepWithDescendantsDescription": "关闭此工作区及所有嵌套后代中的活动面板，以释放内存和 CPU",
           "sleepThisWorkspace": "当前工作区",
