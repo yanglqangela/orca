@@ -24008,6 +24008,7 @@
         "copied": "Kopiert",
         "copy": "Nachricht kopieren"
       },
+      "scrollMessageToTop": "Diese Nachricht ganz nach oben scrollen",
       "loadingEarlier": "Wird geladen…",
       "loadEarlier": "Frühere Nachrichten laden",
       "loadEarlierFailed": "Frühere Nachrichten konnten nicht geladen werden.",
@@ -25511,7 +25512,9 @@
         "replyingToYouName": "Antwort auf <name>deine Nachricht</name>"
       },
       "notes": {
-        "add": "Hinzufügen",
+        "saveNote": "Notiz speichern",
+        "keep": "Behalten",
+        "discardAll": "Notizen verwerfen?",
         "addNote": "Notiz hinzufügen",
         "annotate": "Kommentieren",
         "annotateUnavailable": "Auf diesem Bild können keine Notizen gezeichnet werden.",
@@ -25520,7 +25523,6 @@
         "captureFailed": "Dieses Bild konnte nicht erfasst werden. Setze die Markierung erneut.",
         "clear": "Leeren",
         "close": "Schließen",
-        "closeEditor": "Editor schließen",
         "copied": "Als PNG kopiert",
         "copy": "Bild kopieren",
         "discard": "Verwerfen",
@@ -28094,6 +28096,21 @@
     }
   },
   "aiVault": {
+    "sessionType": "Sitzungstyp",
+    "allSessions": "Alle Sitzungen",
+    "mainSessions": "Hauptsitzungen",
+    "subagentSessions": "Unteragenten",
+    "childSessions_one": "{{count}} untergeordnete Sitzung",
+    "childSessions_other": "{{count}} untergeordnete Sitzungen",
+    "currentWorkspaceHint": "(aktuell)",
+    "taskAssigned": "Aufgabe zugewiesen",
+    "prompt": "Prompt",
+    "noMainSessions": "Keine Hauptsitzungen in dieser Liste",
+    "noSubagents": "Keine Unteragenten in dieser Liste",
+    "showAllSessions": "Alle Sitzungen anzeigen",
+    "includesOrcaWorkers": "Enthält Orca-Worker",
+    "orcaWorker": "Orca-Worker",
+    "codexSubagent": "Unteragent",
     "antigravityReferenceDescription": "Setzt die Unterhaltung in einer neuen Antigravity-CLI-Unterhaltung mit diesem Transkript als Referenz fort.",
     "searchHitSourceHost": "Auf {{value0}} gefunden",
     "messageCount_one": "{{count}} Nachricht",

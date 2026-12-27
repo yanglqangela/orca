@@ -46,19 +46,19 @@ async function openClaudeChat(page: Page): Promise<Locator> {
 }
 
 /** Pastes a drawn picture through a real paste event, without touching the system clipboard. */
-async function pastePicture(page: Page): Promise<void> {
-  await page.evaluate(async () => {
-    const canvas = new OffscreenCanvas(1200, 760)
+async function pastePicture(page: Page, size = { width: 1200, height: 760 }): Promise<void> {
+  await page.evaluate(async ({ width, height }) => {
+    const canvas = new OffscreenCanvas(width, height)
     const context = canvas.getContext('2d')!
     context.fillStyle = '#dbeafe'
-    context.fillRect(0, 0, 1200, 760)
+    context.fillRect(0, 0, width, height)
     const blob = await canvas.convertToBlob({ type: 'image/png' })
     const clipboardData = new DataTransfer()
     clipboardData.items.add(new File([blob], 'image.png', { type: 'image/png' }))
     document.activeElement!.dispatchEvent(
       new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true })
     )
-  })
+  }, size)
 }
 
 /** The open notes viewer: its parts, and a click that starts a new, empty note. */
@@ -84,8 +84,11 @@ function notesViewer(page: Page) {
 }
 
 test('@golden half-typed image notes survive every way out of a note and reach the message', async ({
+  electronApp,
   orcaPage: page
 }) => {
+  // One launch walks every way out of a note, which took 96 of the default 120 seconds in CI.
+  test.setTimeout(240_000)
   await waitForSessionReady(page)
   await waitForActiveWorktree(page)
   await ensureTerminalVisible(page)
@@ -99,6 +102,7 @@ test('@golden half-typed image notes survive every way out of a note and reach t
   await button('Annotate').click(SLOW)
   await pin(0.2, 0.2)
   await page.keyboard.type('First')
+  await expect(button('Close and add notes to message')).toBeVisible()
 
   // A new spot.
   await pin(0.4, 0.2)
@@ -111,9 +115,28 @@ test('@golden half-typed image notes survive every way out of a note and reach t
   await expect(viewer.getByRole('textbox', { name: 'Note 1' })).toHaveValue('First')
   await page.keyboard.type(' changed')
 
-  // A saved note's X.
-  await button('Close editor').click()
+  // The check mark.
+  await button('Save note').click()
   await expect(row(1, 'First changed')).toBeVisible()
+
+  // Opened only to read, a note closes unchanged with the check mark or Enter.
+  const reading = viewer.getByRole('textbox', { name: 'Note 1', exact: true })
+  await row(1, 'First changed').click()
+  await button('Save note').click()
+  await expect(reading).toBeHidden()
+  await row(1, 'First changed').click()
+  await expect(reading).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(reading).toBeHidden()
+  await expect(row(1, 'First changed')).toBeVisible()
+
+  // A saved note's trash, and Undo brings it back with the words just typed.
+  await row(2, 'Second').click()
+  await page.keyboard.type(' edited')
+  await button('Remove note 2').click()
+  await expect(row(2, 'Second')).toBeHidden()
+  await button('Undo').click()
+  await expect(row(2, 'Second edited')).toBeVisible()
 
   // Esc closes only the note.
   await pin(0.6, 0.2)
@@ -122,13 +145,15 @@ test('@golden half-typed image notes survive every way out of a note and reach t
   await expect(row(3, 'Third')).toBeVisible()
   await expect(newNote).toBeHidden()
 
-  // A new note's X discards it, and Undo brings its words back.
+  // A new note's trash discards it, and Undo brings its words back.
   await pin(0.2, 0.4)
   await page.keyboard.type('Fourth')
   await button('Discard note 4').click()
   await expect(newNote).toBeHidden()
   await expect(row(4, 'Fourth')).toBeHidden()
+  await button('Hide notes').click()
   await button('Undo').click()
+  await button('Show notes (4)').click()
   await expect(row(4, 'Fourth')).toBeVisible()
 
   // Clear asks about unsaved words; Esc closes only the question.
@@ -156,7 +181,7 @@ test('@golden half-typed image notes survive every way out of a note and reach t
   await expect(viewer).toBeHidden(SLOW)
   for (const [index, text] of [
     'First changed',
-    'Second',
+    'Second edited',
     'Third',
     'Fourth',
     'Fifth',
@@ -164,6 +189,48 @@ test('@golden half-typed image notes survive every way out of a note and reach t
   ].entries()) {
     await expect(messageBox).toContainText(`${index + 1}. ${text}`)
   }
+
+  const images = chat.getByRole('button', { name: /View image/ })
+  const attached = await images.count()
+  await messageBox.click()
+  await pastePicture(page, { width: 700, height: 1600 })
+  await expect(images).toHaveCount(attached + 1, SLOW)
+
+  // Close can't save the marked image: Discard asks once, and Esc and Keep leave the note.
+  await electronApp.evaluate(({ ipcMain }) => {
+    ipcMain.removeHandler('clipboard:saveImageAsTempFile')
+    ipcMain.handle('clipboard:saveImageAsTempFile', () => {
+      throw new Error('Refused by the notes test')
+    })
+  })
+  await images.last().click(SLOW)
+  await button('Annotate').click(SLOW)
+  // Narrow, with a tall picture and the list hidden, the message's buttons are fully in view.
+  await page.setViewportSize({ width: 480, height: 800 })
+  await pin(0.2, 0.2)
+  await page.keyboard.type('Seventh')
+  await button('Hide notes').click()
+  await button('Done').click()
+  const discard = button('Discard')
+  await expect(button('Copy notes')).toBeInViewport({ ratio: 1, ...SLOW })
+  await expect(discard).toBeInViewport({ ratio: 1 })
+  await button('Show notes (0)').click()
+  const keep = button('Keep')
+  await discard.click(SLOW)
+  await expect(viewer.getByText('Discard your notes?')).toBeVisible()
+  await expect(keep).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(keep).toBeHidden()
+  await expect(discard).toBeFocused()
+  await discard.click()
+  await keep.click()
+  await expect(keep).toBeHidden()
+  await expect(newNote).toHaveValue('Seventh')
+  await discard.click()
+  await expect(keep).toBeVisible()
+  await discard.click()
+  await expect(viewer).toBeHidden()
+  await expect(messageBox).not.toContainText('Seventh')
 })
 
 test('@golden half-typed video notes survive seek and play', async ({

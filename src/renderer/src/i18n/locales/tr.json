@@ -9630,7 +9630,7 @@
           "checksStatus": "Kontroller: {{status}}"
         },
         "WorktreeCardPorts": {
-          "3240f320d7": "Canlı Portlar",
+          "3240f320d7": "Canlı portlar",
           "2f854442ff": "İşlemi Durdur",
           "c8067a829a": "{{value0}} kopyala",
           "33bc7d7495": "Tarayıcıda Aç",
@@ -23919,6 +23919,7 @@
         "copied": "Kopyalandı",
         "copy": "Mesajı kopyala"
       },
+      "scrollMessageToTop": "Bu mesajı yukarı kaydır",
       "loadingEarlier": "Yükleniyor…",
       "loadEarlier": "Önceki mesajları yükle",
       "loadingEarlierMessages": "Önceki mesajlar yükleniyor…",
@@ -25385,7 +25386,9 @@
         "replyingToYouName": "<name>Kendi mesajınıza</name> yanıt veriliyor"
       },
       "notes": {
-        "add": "Ekle",
+        "saveNote": "Notu kaydet",
+        "keep": "Tut",
+        "discardAll": "Notlar silinsin mi?",
         "addNote": "Notu ekle",
         "annotate": "Not al",
         "annotateUnavailable": "Bu görsele not çizilemez.",
@@ -25394,7 +25397,6 @@
         "captureFailed": "Bu kare yakalanamadı. Yeniden denemek için tekrar işaretle.",
         "clear": "Temizle",
         "close": "Kapat",
-        "closeEditor": "Düzenleyiciyi kapat",
         "copied": "PNG olarak kopyalandı",
         "copy": "Görseli kopyala",
         "discard": "Sil",
@@ -36426,6 +36428,8 @@
       "runsOnTargetHost": "Klonlama, deponun saklanacağı makinede etkileşimsiz olarak (BatchMode=yes) çalışır ve bu bilgisayardakiler yerine o makinedeki SSH anahtarlarını ve aracısını kullanır.",
       "sshPassphrase": "Parola ile korunan bir anahtar orada parola girmenizi isteyemez. Bu nedenle anahtarı o makinedeki bir aracıya yükleyin (ssh-add) ve yeniden deneyin.",
       "untrustedHostKey": "O makine bu sunucu anahtarına henüz güvenmiyor — anahtarı o makinenin known_hosts dosyasına kaydetmek için o makinedeki bir kabuktan bir kez bağlanın.",
+      "destinationNotEmpty": "Hedef zaten var ve boş değil. Farklı bir klasör adıyla klonlayın, mevcut klasörü silin veya bunun yerine mevcut depoyu ekleyin.",
+      "destinationNotEmptyAtPath": "Hedef zaten var ve boş değil: {{path}}. Farklı bir klasör adıyla klonlayın, mevcut klasörü silin veya bunun yerine mevcut depoyu ekleyin.",
       "httpsSignIn": "Bu klonlama işlemi oturum açmanızı isteyemez. Bu nedenle Git, klonlamayı yapan makinede bu sunucu için kayıtlı kimlik bilgilerine ihtiyaç duyar (GitHub için gh auth login ile oturum açın, ardından gh auth setup-git komutunu çalıştırın). Birden fazla hesap kayıtlıysa kullanılacak hesabı URL'de belirtin: https://<username>@<host>/<owner>/<repo>.git"
     }
   }
