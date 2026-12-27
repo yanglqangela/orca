@@ -10,7 +10,7 @@ type WorktreeRepoRef = Pick<Worktree, 'repoId' | 'taskFolderRoot'>
 export function getPrimaryWorkspaceRemovalHint(t: Translate): string {
   return t(
     'auto.components.sidebar.WorktreeContextMenu.primaryDeleteDisabled',
-    "You can't remove the primary workspace separately. To remove the project, choose Group by → Project in the sidebar, then open the project header menu."
+    "You can't remove the primary workspace separately. To remove the project, select only this host under Hosts if several are listed. Choose Group by → Project, then use this host's project header menu."
   )
 }
 

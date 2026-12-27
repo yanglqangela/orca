@@ -94,7 +94,7 @@ function messageForRemovedHost(primary: boolean | undefined, t: Translate): stri
   if (primary) {
     return t(
       'auto.components.terminal.pane.TerminalSshReconnectOverlay.removedPrimaryWorkspace',
-      "This host's primary workspace can't be removed separately. You can close this terminal tab."
+      "You can't remove the primary workspace separately. You can close this tab. Use the project header menu only if you can select this SSH host alone under Hosts."
     )
   }
   return t(

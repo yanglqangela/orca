@@ -15343,7 +15343,7 @@
           "changeParentWorkspace": "Alterar Worktree Pai...",
           "setParentWorkspace": "Definir Worktree Pai...",
           "workspaceSection": "Espaço de Trabalho",
-          "primaryDeleteDisabled": "Não é possível remover o espaço de trabalho principal separadamente. Para remover o projeto, selecione Agrupar por → Projeto na barra lateral e abra o menu no cabeçalho do projeto.",
+          "primaryDeleteDisabled": "Não é possível remover o espaço de trabalho principal separadamente. Se houver vários hosts em “Hosts”, selecione apenas este. Escolha Agrupar por → Projeto e remova o projeto pelo menu do cabeçalho do projeto neste host.",
           "deleteWorktree": "Excluir Worktree",
           "sleepWithDescendantsDescription": "Fecha os painéis ativos neste espaço de trabalho e em todos os descendentes aninhados para liberar memória e CPU.",
           "sleepThisWorkspace": "Este Espaço de Trabalho",
@@ -20500,7 +20500,7 @@
             "connectFailed": "Falha na conexão SSH",
             "title": "Conexão SSH necessária",
             "removedTitle": "Host SSH removido",
-            "removedPrimaryWorkspace": "Não é possível remover separadamente o espaço de trabalho principal deste host. Você pode fechar esta aba do terminal.",
+            "removedPrimaryWorkspace": "Não é possível remover o espaço de trabalho principal separadamente. Você pode fechar esta aba. Só use o menu do cabeçalho do projeto se conseguir selecionar apenas este host SSH em “Hosts”.",
             "removedUnknownWorkspace": "O Orca não consegue identificar este espaço de trabalho no host SSH removido. Por isso, a remoção está desativada. Você pode fechar esta aba do terminal.",
             "removedBody": "O host SSH deste espaço de trabalho foi removido, então ele não pode mais conectar. Remova o espaço de trabalho para limpá-lo — os arquivos remotos permanecem intocados.",
             "removeWorkspaceButton": "Remover espaço de trabalho"

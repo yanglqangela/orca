@@ -6764,7 +6764,7 @@
             "connectFailed": "Échec de la connexion SSH",
             "title": "Connexion SSH requise",
             "removedTitle": "Hôte SSH supprimé",
-            "removedPrimaryWorkspace": "Vous ne pouvez pas retirer séparément l’espace de travail principal de cet hôte. Vous pouvez fermer cet onglet du terminal.",
+            "removedPrimaryWorkspace": "Vous ne pouvez pas retirer l’espace de travail principal séparément. Vous pouvez fermer cet onglet. N’utilisez le menu de l’en-tête du projet que si vous pouvez sélectionner cet hôte SSH seul dans « Hôtes ».",
             "removedUnknownWorkspace": "Orca ne peut pas identifier cet espace de travail sur l’hôte SSH supprimé. Le retrait est donc désactivé. Vous pouvez fermer cet onglet du terminal.",
             "removedBody": "L'hôte SSH de cet espace de travail a été supprimé ; il ne peut plus se connecter. Supprimez l'espace de travail pour l'effacer — les fichiers distants restent intacts.",
             "removeWorkspaceButton": "Supprimer l'espace de travail"
@@ -9474,7 +9474,7 @@
           "setParentWorkspace": "Définir le worktree parent...",
           "newChildWorktree": "Nouveau worktree enfant…",
           "workspaceSection": "Espace de travail",
-          "primaryDeleteDisabled": "Vous ne pouvez pas retirer l’espace de travail principal séparément. Pour retirer le projet, choisissez Grouper par → Projet dans la barre latérale, puis ouvrez le menu de l’en-tête du projet.",
+          "primaryDeleteDisabled": "Vous ne pouvez pas retirer l’espace de travail principal séparément. Si plusieurs hôtes figurent dans « Hôtes », sélectionnez uniquement celui-ci. Choisissez Grouper par → Projet et retirez le projet via le menu de son en-tête sur cet hôte.",
           "deleteWorktree": "Supprimer le worktree",
           "sleepWithDescendantsDescription": "Fermez les panneaux actifs de cet espace de travail et de chaque descendant imbriqué pour libérer de la mémoire et du CPU.",
           "sleepThisWorkspace": "Cet espace de travail",

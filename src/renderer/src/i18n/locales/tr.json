@@ -7068,7 +7068,7 @@
             "connectFailed": "SSH bağlantısı başarısız oldu",
             "title": "SSH bağlantısı gerekli",
             "removedTitle": "SSH sunucusu kaldırıldı",
-            "removedPrimaryWorkspace": "Bu sunucunun birincil çalışma alanını tek başına kaldıramazsınız. Bu terminal sekmesini kapatabilirsiniz.",
+            "removedPrimaryWorkspace": "Birincil çalışma alanını tek başına kaldıramazsınız. Bu sekmeyi kapatabilirsiniz. Proje başlığı menüsünü yalnızca Host'lar listesinden tek başına bu SSH hostunu seçebiliyorsanız kullanın.",
             "removedUnknownWorkspace": "Orca, kaldırılan SSH sunucusunda bu çalışma alanını belirleyemediği için kaldırma işlemi devre dışı. Bu terminal sekmesini kapatabilirsiniz.",
             "removedBody": "Bu çalışma alanının SSH sunucusu kaldırıldığı için artık bağlantı kurulamıyor. Temizlemek için çalışma alanını kaldırın; uzak dosyalar etkilenmez.",
             "removeWorkspaceButton": "Çalışma alanını kaldır"
@@ -9667,7 +9667,7 @@
           "changeParentWorkspace": "Üst Worktree'yi Değiştir...",
           "setParentWorkspace": "Üst Worktree Belirle...",
           "workspaceSection": "Çalışma Alanı",
-          "primaryDeleteDisabled": "Birincil çalışma alanını tek başına kaldıramazsınız. Projeyi kaldırmak için kenar çubuğunda Gruplama ölçütü → Proje seçeneğini seçin ve proje başlığındaki menüyü açın.",
+          "primaryDeleteDisabled": "Birincil çalışma alanını tek başına kaldıramazsınız. Host'lar listesinde birden fazla host varsa yalnızca bu hostu seçin. Gruplama ölçütü → Proje seçeneğini seçip bu hosttaki projenin başlık menüsünden projeyi kaldırın.",
           "deleteWorktree": "Worktree'yi Sil",
           "sleepWithDescendantsDescription": "Bellek ve CPU'yu boşaltmak için bu çalışma alanındaki ve tüm iç içe alt öğelerindeki etkin panelleri kapatın.",
           "sleepThisWorkspace": "Bu Çalışma Alanı",
