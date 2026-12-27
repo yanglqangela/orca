@@ -18,76 +18,80 @@ export function WorktreeContextMenuDeleteItems({ model }: { model: WorktreeConte
     handleDelete,
     isMultiContext,
     lineageDescendantCount,
-    removesProject,
     repo,
     worktree
   } = model
-  const projectMissing = !isMultiContext && worktree.isMainWorktree && !removesProject
+  const primary = !isMultiContext && worktree.isMainWorktree
+  const projectMissing = primary && !repo
+  if (primary && repo) {
+    const git = isGitRepoKind(repo)
+    return (
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DropdownMenuItem
+            variant="destructive"
+            disabled
+            className="data-[disabled]:pointer-events-auto"
+          >
+            <Trash2 className="size-3.5" />
+            {git
+              ? t('auto.components.sidebar.WorktreeContextMenu.deleteWorktree', 'Delete Worktree')
+              : t('auto.components.sidebar.WorktreeContextMenu.250de158fd', 'Remove Workspace')}
+          </DropdownMenuItem>
+        </TooltipTrigger>
+        <TooltipContent side="right" sideOffset={8} className="max-w-[200px]">
+          {git
+            ? t(
+                'auto.components.sidebar.WorktreeContextMenu.primaryDeleteDisabled',
+                "Primary worktree — can't be deleted. Remove the project instead."
+              )
+            : t(
+                'auto.components.sidebar.DeleteWorktreeDialog.removeFolderProjectInstead',
+                'Remove the folder project instead of deleting this workspace.'
+              )}
+        </TooltipContent>
+      </Tooltip>
+    )
+  }
   const label = contextDeletePending
     ? t('auto.components.sidebar.WorktreeContextMenu.b42391d8bf', 'Deleting…')
     : isMultiContext
       ? deleteLabel
       : folderWorkspaceId
         ? t('auto.components.sidebar.WorktreeContextMenu.250de158fd', 'Remove Workspace')
-        : removesProject
-          ? t('auto.components.sidebar.WorktreeContextMenu.f5ac91531d', 'Remove Project from Orca')
-          : lineageDescendantCount > 0
-            ? t(
-                'auto.components.sidebar.WorktreeContextMenu.deleteWithDescendants',
-                'Delete with Descendants…'
-              )
-            : t('auto.components.sidebar.WorktreeContextMenu.f4475537d8', 'Delete')
+        : lineageDescendantCount > 0
+          ? t(
+              'auto.components.sidebar.WorktreeContextMenu.deleteWithDescendants',
+              'Delete with Descendants…'
+            )
+          : t('auto.components.sidebar.WorktreeContextMenu.f4475537d8', 'Delete')
   return (
-    <>
-      {/* Git cannot remove primary checkouts; keep disabled Delete beside the enabled Remove Project action. Folder projects have no checkout. */}
-      {!isMultiContext && removesProject && repo && isGitRepoKind(repo) ? (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <DropdownMenuItem
-              variant="destructive"
-              disabled
-              className="data-[disabled]:pointer-events-auto"
-            >
-              <Trash2 className="size-3.5" />
-              {t('auto.components.sidebar.WorktreeContextMenu.deleteWorktree', 'Delete Worktree')}
-            </DropdownMenuItem>
-          </TooltipTrigger>
-          <TooltipContent side="right" sideOffset={8} className="max-w-[200px]">
-            {t(
-              'auto.components.sidebar.WorktreeContextMenu.primaryDeleteDisabled',
-              "Primary worktree — can't be deleted. Remove the project instead."
-            )}
-          </TooltipContent>
-        </Tooltip>
+    <DropdownMenuItem
+      variant="destructive"
+      onSelect={handleDelete}
+      disabled={
+        contextDeletePending ||
+        projectMissing ||
+        (isMultiContext && batchDeleteWorktrees.length === 0)
+      }
+      title={
+        projectMissing
+          ? t(
+              'auto.components.sidebar.WorktreeContextMenu.e091caab15',
+              'The project could not be found'
+            )
+          : undefined
+      }
+    >
+      <Trash2 className="size-3.5" />
+      {label}
+      {shouldShowWorktreeContextMenuDeleteShortcut({
+        isMultiContext,
+        worktree,
+        batchDeleteCount: batchDeleteWorktrees.length
+      }) && deleteShortcut ? (
+        <DropdownMenuShortcut>{deleteShortcut}</DropdownMenuShortcut>
       ) : null}
-      {/* Use Radix’s direct title prop for project-removal copy; wrapper elements break flat roving-keyboard navigation. */}
-      <DropdownMenuItem
-        variant="destructive"
-        onSelect={handleDelete}
-        disabled={
-          contextDeletePending ||
-          projectMissing ||
-          (isMultiContext && batchDeleteWorktrees.length === 0)
-        }
-        title={
-          projectMissing
-            ? t(
-                'auto.components.sidebar.WorktreeContextMenu.e091caab15',
-                'The project could not be found'
-              )
-            : undefined
-        }
-      >
-        <Trash2 className="size-3.5" />
-        {label}
-        {shouldShowWorktreeContextMenuDeleteShortcut({
-          isMultiContext,
-          worktree,
-          batchDeleteCount: batchDeleteWorktrees.length
-        }) && deleteShortcut ? (
-          <DropdownMenuShortcut>{deleteShortcut}</DropdownMenuShortcut>
-        ) : null}
-      </DropdownMenuItem>
-    </>
+    </DropdownMenuItem>
   )
 }
