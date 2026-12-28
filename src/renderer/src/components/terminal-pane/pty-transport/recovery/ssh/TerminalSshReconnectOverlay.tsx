@@ -8,7 +8,7 @@ import { SshHostMoveAnywayButton } from '@/components/ssh-host-recovery/SshHostM
 import { OpenPlainSshTerminalButton } from '@/components/plain-ssh-terminal/OpenPlainSshTerminalButton'
 import { useAppStore } from '@/store/index'
 import { useAppStoreFieldsWhen, useAppStoreKey } from '@/store/use-app-store-keys'
-import { getWorktreeOnHostFromState } from '@/store/workspaces/selection/worktree-on-host-selector'
+import { getSelectedWorktreeFromState } from '@/store/workspaces/selection/worktree-on-host-selector'
 import type { SshConnectionStatus } from '../../../../../../../shared/remote-runtime/ssh/ssh-types'
 import {
   toRuntimeExecutionHostId,
@@ -16,7 +16,7 @@ import {
 } from '../../../../../../../shared/execution-host/execution-host'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
-import { runWorktreeDelete } from '@/components/sidebar/workspace-actions/deletion/delete-worktree-flow'
+import { runSelectedWorktreeDelete } from '../../../../sidebar/workspace-actions/deletion/delete-worktree-flow'
 import {
   connectRuntimeEnvironmentSshTarget,
   resyncRuntimeEnvironmentSshTargets
@@ -130,7 +130,7 @@ export function TerminalSshReconnectOverlay({
     ['worktreesByRepo'],
     (state) =>
       worktreeId
-        ? getWorktreeOnHostFromState(state, worktreeId, executionHostId)?.isMainWorktree
+        ? getSelectedWorktreeFromState(state, worktreeId, executionHostId)?.isMainWorktree
         : undefined,
     undefined
   )
@@ -254,9 +254,7 @@ export function TerminalSshReconnectOverlay({
             size="sm"
             variant="outline"
             onClick={
-              worktreeId
-                ? () => runWorktreeDelete(worktreeId, { expectedHostId: executionHostId })
-                : undefined
+              worktreeId ? () => runSelectedWorktreeDelete(worktreeId, executionHostId) : undefined
             }
             disabled={removedHostPrimary !== false}
           >
